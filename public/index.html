@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LAN P2P Meeting (WebRTC Mesh)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>LAN P2P Meeting</h1>
+      <div class="room-controls">
+        <input id="displayName" placeholder="Your name" />
+        <input id="roomId" placeholder="Room ID" />
+        <button id="createRoomBtn">Create Room</button>
+        <button id="joinRoomBtn">Join Room</button>
+        <button id="leaveRoomBtn" disabled>Leave</button>
+        <a id="qrLink" target="_blank" rel="noreferrer">QR</a>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="video-section">
+        <div class="media-toolbar">
+          <select id="videoSource"></select>
+          <select id="audioSource"></select>
+          <button id="enableMediaBtn">Enable Camera/Mic</button>
+          <button id="toggleVideoBtn" disabled>Video On</button>
+          <button id="toggleAudioBtn" disabled>Mic On</button>
+        </div>
+        <div class="local">
+          <h3>Me</h3>
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="remote">
+          <h3>Peers</h3>
+          <div id="remoteGrid" class="grid"></div>
+        </div>
+      </section>
+
+      <aside class="chat-section">
+        <div class="chat-header">Chat</div>
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input">
+          <input id="chatText" placeholder="Type a message" />
+          <button id="sendChatBtn">Send</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <small>
+        Mesh topology over LAN. For 2–6 users. No Internet required. Signaling via local WebSocket.
+      </small>
+    </footer>
+
+    <script src="/peer-connection.js"></script>
+    <script src="/client.js"></script>
+  </body>
+  </html>
+
+

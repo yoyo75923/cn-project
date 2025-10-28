@@ -1,0 +1,23 @@
+{
+  "name": "lan-p2p-meeting",
+  "version": "1.0.0",
+  "description": "LAN-only P2P video + chat app using pure JavaScript and WebRTC",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bonjour": "^3.5.0",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
+
+
+
